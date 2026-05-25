@@ -18,12 +18,6 @@ f = @(x) (x<=p).*A.*x/p + (x>p).*A.*(l-x)/(l-p);
 % Function to compute u(x,t)
 u = @(x,t) f_reflected(x - a*t, f, l) + f_reflected(x + a*t, f, l);
 
-% Helper: reflected extension of f(x)
-function_val = zeros(size(x));
-for i = 1:length(x)
-    function_val(i) = u(x(i), 0);
-end
-
 % --- Plot at t = l/(4a) and t = 3l/(4a) ---
 t1 = l / (4*a);
 t2 = 3*l / (4*a);
